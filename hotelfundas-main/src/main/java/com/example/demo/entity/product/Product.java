@@ -1,17 +1,15 @@
 package com.example.demo.entity.product;
 
-import javax.persistence.*;
-
 import com.example.demo.entity.common.BaseEntity;
-import org.hibernate.annotations.GenericGenerator;
+import javax.persistence.*;
+import java.math.BigDecimal;  // ← ADD THIS IMPORT
 
 @Entity
 @Table(name = "products")
 public class Product extends BaseEntity {
-    
+
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "product_seq_gen")
-    @SequenceGenerator(name = "product_seq_gen", sequenceName = "product_seq", allocationSize = 100, initialValue = 100100)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -22,51 +20,46 @@ public class Product extends BaseEntity {
 
     @Column(length = 500)
     private String description;
-    
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ProductCategory category;
 
+    // ============ ADD THESE THREE FIELDS ============
+    @Column(nullable = false)
+    private BigDecimal price;  // ← ADD THIS
 
+    @Column(nullable = false)
+    private String unit = "pieces";  // ← ADD THIS
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    @Column(nullable = false)
+    private boolean isActive = true;  // ← ADD THIS
+    // ================================================
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    // Existing getters/setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getDescription() {
-        return description;
-    }
+    public ProductCategory getCategory() { return category; }
+    public void setCategory(ProductCategory category) { this.category = category; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
 
-    public ProductCategory getCategory() {
-        return category;
-    }
+    // ============ ADD THESE GETTERS/SETTERS ============
+    public BigDecimal getPrice() { return price; }  // ← ADD THIS
+    public void setPrice(BigDecimal price) { this.price = price; }
 
-    public void setCategory(ProductCategory category) {
-        this.category = category;
-    }
+    public String getUnit() { return unit; }  // ← ADD THIS
+    public void setUnit(String unit) { this.unit = unit; }
 
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-} 
+    public boolean isActive() { return isActive; }  // ← ADD THIS
+    public void setActive(boolean active) { isActive = active; }
+    // ===================================================
+}
